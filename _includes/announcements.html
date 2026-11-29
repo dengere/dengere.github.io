@@ -21,7 +21,7 @@
   {% endfor %}
 
   {% for item in list %}
-    {% assign label = site.data.labels[item.category] | default: item.category %}
+    {% assign label = site.data.announcement_categories[item.category] | default: item.category %}
     {% assign has_date = true %}
     {% if item.date == site.time %}{% assign has_date = false %}{% endif %}
     <article data-category="{{ item.category }}">

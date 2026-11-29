@@ -1,9 +1,3 @@
-course: Eğitim
-seminar: Seminer
-online_meeting: Çevrimiçi buluşma
-news: Dernek haberi
-achievement: Başarı
-memorial: Vefat ve anma
 book: Kitap
 article: Makale
 notes: Ders notu
@@ -14,23 +8,3 @@ free: Ücretsiz
 paid: Ücretli
 upcoming: Yaklaşan eğitim
 archived: Geçmiş dönem
-community: Topluluk
-association: Dernek
-publication: Yayın
-ai: Yapay Zeka ve Veri Bilimi
-system: Sistem Programlama ve Mimari
-basics: Programlamanın Temelleri
-c: C ile Sistem Temelleri
-cpp: Modern C++
-csharp: C# ve .NET Teknolojileri
-java: Java Teknolojileri
-python: Python ile Programlama
-js: JavaScript Ekosistemi
-other: Yeni Nesil Diller
-linux: UNIX/Linux Sistemleri
-windows: Windows Sistemleri
-embedded: Gömülü Sistemler ve Donanım
-web: Web Teknolojileri
-mobile: Mobil Teknolojiler
-database: Veri Yönetimi Sistemleri
-design: Yazılım Mimarisi ve Tasarımı
