@@ -1,0 +1,33 @@
+---
+layout: default
+---
+
+<section class="course-list">
+<h1>{{ site.data.instructors[page.key].name | default: page.title | escape }}</h1>
+{{ content }}
+
+{% assign courses = site.courses | where_exp: "course", "course.delisted != true" | where_exp: "course", "course.instructors contains page.key" | sort_natural: "title" %}
+
+{% assign keys = "" | split: "" %}
+{% for pair in site.data.categories %}
+  {% assign keys = keys | push: pair[0] %}
+{% endfor %}
+{% for course in courses %}
+  {% for cat in course.category %}
+    {% assign keys = keys | push: cat %}
+  {% endfor %}
+{% endfor %}
+{% assign keys = keys | uniq %}
+
+{% for key in keys %}
+  {% assign group = courses | where_exp: "course", "course.category contains key" %}
+  {% if group.size > 0 %}
+    <h2>{{ site.data.categories[key] | default: key }} <small>· {{ group.size }}</small></h2>
+    <ul>
+    {% for course in group %}
+      <li><a href="{{ course.url | relative_url }}">{{ course.title | escape }}</a></li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+{% endfor %}
+</section>
