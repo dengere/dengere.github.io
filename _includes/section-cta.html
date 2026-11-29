@@ -1,0 +1,17 @@
+{% assign cta = site.pages | where: "path", include.file | first %}
+{% if cta %}
+<section class="intro">
+  <h2>{{ cta.title | escape }}{% if cta.highlight and cta.highlight != "" %} <em>{{ cta.highlight | escape }}</em>{% endif %}</h2>
+  {% if cta.text and cta.text != "" %}
+    <p class="intro-lead">{{ cta.text | escape }}</p>
+  {% endif %}
+  {% if cta.button and cta.button != "" %}
+  <p class="intro-actions">
+    <a class="btn" href="{{ cta.link | relative_url }}">{{ cta.button | escape }}</a>
+    {% if cta.button2 and cta.button2 != "" %}
+      <a class="btn btn-outline" href="{{ cta.link2 | relative_url }}">{{ cta.button2 | escape }}</a>
+    {% endif %}
+  </p>
+  {% endif %}
+</section>
+{% endif %}

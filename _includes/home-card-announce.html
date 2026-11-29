@@ -1,5 +1,0 @@
-{% assign item = include.item %}
-<article>
-  <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
-  {% if item.summary %}<p>{{ item.summary | escape }}</p>{% endif %}
-</article>

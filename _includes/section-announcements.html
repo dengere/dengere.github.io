@@ -20,20 +20,27 @@
     {% assign list = list | concat: same_day %}
   {% endfor %}
 
-  {% for item in list %}
+  {% assign max = include.limit | default: list.size %}
+  {% for item in list limit: max %}
     {% assign label = site.data.announcement_categories[item.category] | default: item.category %}
     {% assign has_date = true %}
     {% if item.date == site.time %}{% assign has_date = false %}{% endif %}
     <article data-category="{{ item.category }}">
-      {% if label or has_date %}
+
+      <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
+            {% if label or has_date %}
         <small>
           {% if label %}{{ label }} duyurusu{% endif %}
           {% if label and has_date %} · {% endif %}
           {% if has_date %}{% include date.html date=item.date %}{% endif %}
         </small>
       {% endif %}
-      <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
       {% if item.description and item.description != "" %}<p>{{ item.description | escape }}</p>{% endif %}
     </article>
   {% endfor %}
+
+  {% if include.limit %}
+  
+    <p><br><a href="{{ '/duyurular/' | relative_url }}" class="more-link">Tüm duyurular</a></p>
+  {% endif %}
 </section>

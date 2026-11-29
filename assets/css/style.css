@@ -346,8 +346,9 @@ h3 {
    ========================================================================== */
 .intro em {
   font-style: normal;
-  color: var(--color-accent-fg);
+  color: var(--color-fg-muted);
 }
+
 
 .intro-lead {
   font-size: 1.0625rem;
@@ -570,10 +571,6 @@ dd {
 
 .announcements > article > h3 {
   margin: 0;
-}
-
-.announcements > article > h3 > a::after {
-  content: none;
 }
 
 .announcements > article > p {

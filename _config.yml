@@ -12,9 +12,6 @@ collections:
   announcements:
     output: true
     permalink: /duyurular/:name/
-  resources:
-    output: true
-    permalink: /kaynaklar/:name/
 defaults:
   - scope:
       path: ""
@@ -26,11 +23,6 @@ defaults:
       type: courses
     values:
       layout: course
-  - scope:
-      path: ""
-      type: resources
-    values:
-      layout: detail
 plugins:
   - jekyll-seo-tag
 exclude:
