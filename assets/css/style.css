@@ -13,7 +13,6 @@
   --color-heading: #244b5a;
   --color-accent-fg: #356879;
   --color-accent-hover: #244b5a;
-  --color-link-underline: rgba(53, 104, 121, 0.35);
   --color-status-active: #16a34a;
   --color-status-pending: #eab308;
 
@@ -42,7 +41,6 @@
     --color-heading: #9bbfcd;
     --color-accent-fg: #8db5c4;
     --color-accent-hover: #b7d3de;
-    --color-link-underline: rgba(141, 181, 196, 0.35);
     --color-status-active: #22c55e;
     --color-status-pending: #facc15;
 
@@ -98,22 +96,23 @@ small {
   color: var(--color-fg-muted);
 }
 
+ul {
+  list-style: none;
+  padding-left: 0;
+}
+
 /* ==========================================================================
-3. BAĞLANTILAR VE ERİŞİLEBİLİRLİK (Links & Focus)
+   3. BAĞLANTILAR VE ERİŞİLEBİLİRLİK (Links & Focus)
    ========================================================================== */
 a {
   color: var(--color-accent-fg);
-  text-decoration: underline;
-  text-decoration-color: var(--color-link-underline);
-  text-decoration-color: color-mix(in srgb, currentColor 25%, transparent);
-  text-underline-offset: 0.3em;
+  text-decoration: none;
   overflow-wrap: anywhere;
 }
 
 a:hover,
 a:focus-visible {
   color: var(--color-accent-hover);
-  text-decoration-color: currentColor;
 }
 
 a:focus-visible {
@@ -138,34 +137,24 @@ a:focus-visible {
   color: var(--color-canvas-default);
 }
 
-/* Kart başlıkları ve bölüm içi ana bağlantıların sağ ok (›) göstergesi */
-h3 > a,
-a.more-link,
-.intro-actions a {
-  text-decoration: none;
+/* Link oku (›): geri linki, site başlığı, ikonlar, alt bilgi ve atlama linki hariç */
+a:not(.breadcrumb a, .site-title a, .header-social a, .skip-link, .site-footer a)::after {
+  content: "\00a0›";
+  content: "\00a0›" / "";
+  font-size: 1.2em;
+  font-weight: 400;
+  line-height: 1;
+  vertical-align: -0.05em;
+  color: var(--arrow-color, var(--color-fg-muted));
+}
+
+a:not(.breadcrumb a, .site-title a, .header-social a, .skip-link, .site-footer a):hover::after {
+  color: var(--arrow-color, var(--color-accent-hover));
 }
 
 a.more-link,
 .intro-actions a {
   font-weight: 500;
-}
-
-h3 > a::after,
-a.more-link::after,
-.intro-actions a::after {
-  content: " ›";
-  content: " ›" / "";
-  font-size: 1.2em;
-  font-weight: 400;
-  line-height: 1;
-  vertical-align: -0.05em;
-  color: var(--color-fg-muted);
-}
-
-h3 > a:hover::after,
-a.more-link:hover::after,
-.intro-actions a:hover::after {
-  color: var(--color-accent-hover);
 }
 
 /* ==========================================================================
@@ -342,13 +331,12 @@ h3 {
 }
 
 /* ==========================================================================
-6. GİRİŞ ALANI VE BUTONLAR (Intro & Actions)
+   6. GİRİŞ ALANI VE BUTONLAR (Intro & Actions)
    ========================================================================== */
 .intro em {
   font-style: normal;
   color: var(--color-fg-muted);
 }
-
 
 .intro-lead {
   font-size: 1.0625rem;
@@ -363,6 +351,9 @@ h3 {
 }
 
 .intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
   margin-block: var(--space-md) 0;
 }
 
@@ -387,12 +378,29 @@ h3 {
   color: var(--color-fg-muted);
   font-size: 0.875rem;
   font-weight: 600;
-  text-decoration: none;
 }
 
 .section-header a:hover,
 .section-header a:focus-visible {
   color: var(--color-accent-hover);
+}
+
+/* Yalnızca duyurular: "Tüm duyurular" linki daha belirgin */
+.announcements .section-header a {
+  --arrow-color: currentColor;
+  color: var(--color-accent-fg);
+  font-size: 0.9375rem;
+}
+
+.announcements .section-header a:hover,
+.announcements .section-header a:focus-visible {
+  color: var(--color-accent-hover);
+}
+
+/* Bölümler arası ince çizgi */
+main > section + section {
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-border-default);
 }
 
 .card-grid {
@@ -499,44 +507,66 @@ dd {
 }
 
 .footer-inner {
-  padding-block: 20px;
-}
-
-.footer-bottom {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  gap: var(--space-md);
+  padding-block: var(--space-lg);
   color: var(--color-fg-muted);
   font-size: 0.875rem;
 }
 
-.footer-bottom p {
+.footer-inner address {
+  font-style: normal;
+  line-height: 1.7;
+}
+
+.footer-inner address p {
   margin: 0;
 }
 
-.footer-bottom strong {
+.footer-inner address p + p {
+  margin-top: 12px;
+}
+
+.footer-inner strong {
+  color: var(--color-heading);
+}
+
+.footer-inner address a {
+  color: var(--color-fg-muted);
+}
+
+.footer-inner address a:hover,
+.footer-inner address a:focus-visible {
   color: var(--color-heading);
 }
 
 .footer-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 20px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border-default);
 }
 
 .footer-links a {
+  min-height: 36px;
   font-weight: 500;
 }
 
-@media (min-width: 721px) {
-  .footer-bottom {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+@media (min-width: 640px) {
+  .footer-inner {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: var(--space-xl);
+  }
+
+  .footer-links {
+    padding-top: 0;
+    border-top: 0;
   }
 
   .footer-links a {
-    min-height: 36px;
+    min-height: 28px;
   }
 }
 
@@ -602,7 +632,7 @@ dd {
 }
 
 .about-page > p:first-of-type,
-.referanslar-page > p:first-of-type {
+.references-page > p:first-of-type {
   font-size: 1.05rem;
   line-height: 1.65;
 }
@@ -635,37 +665,34 @@ dd {
 }
 
 /* ==========================================================================
-   11. REFERANSLAR SAYFASI (.referanslar-page)
+   11. REFERANSLAR SAYFASI (.references-page)
    ========================================================================== */
-.referanslar-page > ul {
+.references-page > ul {
   list-style: none;
   margin-top: 1.5rem;
   padding-left: 0;
 }
 
-.referanslar-page > ul > li {
+.references-page > ul > li {
   break-inside: avoid;
   margin-bottom: 0.45rem;
   line-height: 1.55;
 }
 
 @media (min-width: 640px) {
-  .referanslar-page > ul {
+  .references-page > ul {
     columns: 2;
     column-gap: 2rem;
   }
 }
 
-
-/* Bölümler arası ince çizgi */
-main > section + section {
-  padding-top: var(--space-xl);
-  border-top: 1px solid var(--color-border-default);
-}
-
+/* ==========================================================================
+   BUTONLAR (.btn)
+   ========================================================================== */
 a.btn,
 a.btn:hover,
 a.btn:focus-visible {
+  --arrow-color: currentColor; /* ok, buton yazısıyla aynı renkte */
   display: inline-block;
   padding: 8px 16px;
   border-radius: 6px;
@@ -679,11 +706,6 @@ a.btn:hover {
   opacity: 0.9;
 }
 
-a.btn::after,
-a.btn:hover::after {
-  color: inherit;
-}
-
 a.btn.btn-outline,
 a.btn.btn-outline:hover,
 a.btn.btn-outline:focus-visible {
@@ -694,12 +716,6 @@ a.btn.btn-outline:focus-visible {
 
 a.btn.btn-outline:hover {
   background: var(--color-canvas-subtle);
-}
-
-.intro-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
 }
 
 /* ==========================================================================
@@ -727,27 +743,12 @@ a.btn.btn-outline:hover {
   break-inside: avoid;
 }
 
-.course-list a {
-  text-decoration: none;
-}
-
-.course-list a::after {
-  content: " ›";
-  content: " ›" / "";
-  color: var(--color-fg-muted);
-}
-
-.course-list a:hover::after {
-  color: var(--color-accent-hover);
-}
-
 @media (min-width: 640px) {
   .course-list ul {
     columns: 2;
     column-gap: 2rem;
   }
 }
-
 
 /* ==========================================================================
    13. KAYIT FORMU (.form)
@@ -831,9 +832,4 @@ a.btn.btn-outline:hover {
   .form button {
     align-self: flex-start;
   }
-}
-
-ul {
-  list-style: none;
-  padding-left: 0;
 }

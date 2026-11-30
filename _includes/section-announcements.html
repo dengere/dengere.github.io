@@ -1,5 +1,12 @@
 <section class="announcements" id="duyurular">
-  <h2>Duyurular</h2>
+  {% if include.limit %}
+    <div class="section-header">
+      <h2>Duyurular</h2>
+      <a href="{{ '/duyurular/' | relative_url }}">Tüm duyurular</a>
+    </div>
+  {% else %}
+    <h1>Duyurular</h1>
+  {% endif %}
 
   {% assign visible = site.announcements | where_exp: "item", "item.status != 'delisted'" %}
   {% assign undated = "" | split: "" %}
@@ -39,7 +46,5 @@
     </article>
   {% endfor %}
 
-  {% if include.limit %}
-    <p><a href="{{ '/duyurular/' | relative_url }}" class="btn btn-outline">Tüm duyurular</a></p>
-  {% endif %}
+
 </section>
