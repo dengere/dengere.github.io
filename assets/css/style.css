@@ -833,3 +833,15 @@ a.btn.btn-outline:hover {
     align-self: flex-start;
   }
 }
+
+
+:root {
+  --color-canvas-default: #f7f2e7;
+  --color-canvas-subtle: #efe6d2;
+  --color-fg-default: #2b241c;
+  --color-fg-muted: #6a5d4b;
+  --color-border-default: #cdbd9c;
+  --color-heading: #6b2737;
+  --color-accent-fg: #94461f;
+  --color-accent-hover: #6b2737;
+}
