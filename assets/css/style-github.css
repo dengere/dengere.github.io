@@ -1,0 +1,889 @@
+/* ==========================================================================
+   1. TEMA DEĞİŞKENLERİ VE TASARIM TOKEN'LARI (Light & Dark Mode)
+   ========================================================================== */
+:root {
+  color-scheme: light dark;
+
+  /* Renkler - Aydınlık Tema */
+  --color-canvas-default: #ffffff;
+  --color-canvas-subtle: #f6f8fa;
+  --color-fg-default: #1f2328;
+  --color-fg-muted: #59636e;
+  --color-border-default: #d1d9e0;
+  --color-heading: #244b5a;
+  --color-accent-fg: #356879;
+  --color-accent-hover: #244b5a;
+  --color-status-active: #16a34a;
+  --color-status-pending: #eab308;
+
+  /* Duyuru Kategorisi Renkleri */
+  --cat-course: #2563eb;       /* Kurs: Mavi */
+  --cat-seminar: #16a34a;      /* Seminer: Yeşil */
+  --cat-association: #d97706;  /* Dernek: Kehribar / Turuncu */
+  --cat-community: #7c3aed;    /* Topluluk: Mor */
+  --cat-publication: #0d9488;  /* Yayın: Petrol / Turkuaz */
+
+  /* Yerleşim & Boşluk Token'ları */
+  --container-max: 760px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas-default: #0d1117;
+    --color-canvas-subtle: #151b23;
+    --color-fg-default: #e6edf3;
+    --color-fg-muted: #9198a1;
+    --color-border-default: #30363d;
+    --color-heading: #9bbfcd;
+    --color-accent-fg: #8db5c4;
+    --color-accent-hover: #b7d3de;
+    --color-status-active: #22c55e;
+    --color-status-pending: #facc15;
+
+    /* Koyu arka planda yüksek kontrast için açılmış kategori tonları */
+    --cat-course: #60a5fa;
+    --cat-seminar: #4ade80;
+    --cat-association: #fbbf24;
+    --cat-community: #a78bfa;
+    --cat-publication: #2dd4bf;
+  }
+}
+
+/* ==========================================================================
+   2. TEMEL SIFIRLAMA VE GENEL YERLEŞİM (Base & Layout)
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-canvas-default);
+  scrollbar-gutter: stable;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Eski tarayıcılar için fallback */
+  min-height: 100dvh;
+  margin: 0;
+  color: var(--color-fg-default);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+}
+
+.container {
+  width: calc(100% - 32px);
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+small {
+  color: var(--color-fg-muted);
+}
+
+ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* ==========================================================================
+   3. BAĞLANTILAR VE ERİŞİLEBİLİRLİK (Links & Focus)
+   ========================================================================== */
+a {
+  color: var(--color-accent-fg);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--color-accent-hover);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-accent-fg);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: var(--space-sm);
+  z-index: 100;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-heading);
+  color: var(--color-canvas-default);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: var(--space-sm);
+  color: var(--color-canvas-default);
+}
+
+/* Link oku (›): geri linki, site başlığı, ikonlar, alt bilgi ve atlama linki hariç */
+a:not(.breadcrumb a, .site-title a, .header-social a, .skip-link, .site-footer a)::after {
+  content: "\00a0›";
+  content: "\00a0›" / "";
+  font-size: 1.2em;
+  font-weight: 400;
+  line-height: 1;
+  vertical-align: -0.05em;
+  color: var(--arrow-color, var(--color-fg-muted));
+}
+
+a:not(.breadcrumb a, .site-title a, .header-social a, .skip-link, .site-footer a):hover::after {
+  color: var(--arrow-color, var(--color-accent-hover));
+}
+
+a.more-link,
+.intro-actions a {
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   4. ÜST BİLGİ VE NAVİGASYON (Header)
+   ========================================================================== */
+.site-header,
+.site-footer {
+  background: var(--color-canvas-subtle);
+}
+
+.site-header {
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding-block: 10px;
+}
+
+.site-title {
+  grid-area: 1 / 1 / 2 / -1;
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.site-title a {
+  display: block;
+  color: var(--color-heading);
+  text-decoration: none;
+}
+
+.site-title-abbr {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.site-title-separator {
+  display: none;
+}
+
+.site-title-name {
+  display: block;
+  font-size: 1.135rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-fg-default);
+}
+
+.header-social {
+  display: flex;
+  align-items: center;
+  grid-area: 1 / 2;
+  z-index: 1; /* Başlık bağlantısının üzerinde tıklanabilir kalır */
+  margin-right: -10px;
+}
+
+.header-social a,
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-fg-muted);
+  text-decoration: none;
+}
+
+.header-social a {
+  justify-content: center;
+  min-width: 44px;
+}
+
+.header-social a:hover,
+.header-social a:focus-visible,
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--color-heading);
+}
+
+.header-social svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (min-width: 721px) {
+  .header-inner {
+    display: flex;
+    align-items: center;
+    padding-block: 12px;
+  }
+
+  .header-social {
+    margin-right: -8px;
+  }
+
+  .header-social a {
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .site-title a,
+  .site-title-abbr,
+  .site-title-separator,
+  .site-title-name {
+    display: inline;
+    font-size: inherit;
+    font-weight: 700;
+    color: var(--color-heading);
+  }
+
+  .site-title-abbr {
+    min-height: 0;
+  }
+}
+
+/* ==========================================================================
+   5. ANA İÇERİK VE BAŞLIKLAR (Main & Headings)
+   ========================================================================== */
+.site-main {
+  flex: 1;
+  padding-block: var(--space-lg) 48px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+@media (min-width: 481px) {
+  .site-main {
+    padding-top: 32px;
+  }
+
+  main {
+    gap: 56px;
+  }
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  color: var(--color-heading);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+.breadcrumb {
+  margin-top: 0;
+}
+
+.markdown-body h1,
+.markdown-body h2 {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   6. GİRİŞ ALANI VE BUTONLAR (Intro & Actions)
+   ========================================================================== */
+.intro em {
+  font-style: normal;
+  color: var(--color-fg-muted);
+}
+
+.intro-lead {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-fg-muted);
+}
+
+@media (min-width: 481px) {
+  .intro-lead {
+    font-size: 1.125rem;
+  }
+}
+
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-block: var(--space-md) 0;
+}
+
+/* ==========================================================================
+   7. BÖLÜMLER, KARTLAR VE LİSTELER (Sections, Cards & Lists)
+   ========================================================================== */
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px var(--space-md);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.section-header h2 {
+  margin: 0;
+}
+
+.section-header a {
+  color: var(--color-fg-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.section-header a:hover,
+.section-header a:focus-visible {
+  color: var(--color-accent-hover);
+}
+
+/* Yalnızca duyurular: "Tüm duyurular" linki daha belirgin */
+.announcements .section-header a {
+  --arrow-color: currentColor;
+  color: var(--color-accent-fg);
+  font-size: 0.9375rem;
+}
+
+.announcements .section-header a:hover,
+.announcements .section-header a:focus-visible {
+  color: var(--color-accent-hover);
+}
+
+/* Bölümler arası ince çizgi */
+main > section + section {
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-border-default);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+main > section > article {
+  margin-block: 28px;
+}
+
+main > section > article:last-of-type {
+  margin-bottom: 0;
+}
+
+.card-grid > article {
+  min-width: 0;
+  margin: 0;
+}
+
+main > section > article > :last-child,
+.card-grid > article > :last-child {
+  margin-bottom: 0;
+}
+
+section h3 {
+  margin-bottom: 0.2rem;
+}
+
+section h3 + p {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 0.65em;
+  height: 0.65em;
+  border-radius: 50%;
+  margin-right: 0.45em;
+  vertical-align: middle;
+  position: relative;
+  top: -0.06em;
+}
+
+.status-started {
+  background-color: var(--color-status-active);
+}
+
+.status-upcoming {
+  background-color: var(--color-status-pending);
+}
+
+aside {
+  margin-block: var(--space-lg);
+  padding: 12px var(--space-md);
+  border-left: 3px solid var(--color-border-default);
+  background: var(--color-canvas-subtle);
+}
+
+aside > :first-child {
+  margin-top: 0;
+}
+
+aside > :last-child {
+  margin-bottom: 0;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin-block: var(--space-lg);
+}
+
+dt {
+  min-width: 0;
+  font-weight: 600;
+}
+
+dd {
+  min-width: 0;
+  margin: 0 0 12px;
+}
+
+@media (min-width: 640px) {
+  dl {
+    grid-template-columns: fit-content(40%) minmax(0, 1fr);
+    gap: var(--space-sm) var(--space-md);
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+/* ==========================================================================
+   8. ALT BİLGİ (Footer)
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--color-border-default);
+}
+
+.footer-inner {
+  display: grid;
+  gap: var(--space-md);
+  padding-block: var(--space-lg);
+  color: var(--color-fg-muted);
+  font-size: 0.875rem;
+}
+
+.footer-inner address {
+  font-style: normal;
+  line-height: 1.7;
+}
+
+.footer-inner address p {
+  margin: 0;
+}
+
+.footer-inner address p + p {
+  margin-top: 12px;
+}
+
+.footer-inner strong {
+  color: var(--color-heading);
+}
+
+.footer-inner address a {
+  color: var(--color-fg-muted);
+}
+
+.footer-inner address a:hover,
+.footer-inner address a:focus-visible {
+  color: var(--color-heading);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border-default);
+}
+
+.footer-links a {
+  min-height: 36px;
+  font-weight: 500;
+}
+
+@media (min-width: 640px) {
+  .footer-inner {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: var(--space-xl);
+  }
+
+  .footer-links {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .footer-links a {
+    min-height: 28px;
+  }
+}
+
+/* ==========================================================================
+   9. DUYURULAR BÖLÜMÜ VE DETAY SAYFASI (.announcements & [data-category])
+   ========================================================================== */
+[data-category="course"]      { --cat-color: var(--cat-course); }
+[data-category="seminar"]     { --cat-color: var(--cat-seminar); }
+[data-category="association"] { --cat-color: var(--cat-association); }
+[data-category="community"]   { --cat-color: var(--cat-community); }
+[data-category="publication"] { --cat-color: var(--cat-publication); }
+
+/* Liste */
+.announcements > article {
+  padding-left: 1rem;
+  margin-bottom: 1.5rem;
+  border-left: 3px solid var(--cat-color, var(--color-border-default));
+}
+
+.announcements > article + article {
+  margin-top: 0;
+}
+
+.announcements > article:last-child {
+  margin-bottom: 0;
+}
+
+.announcements > article > small {
+  display: block;
+  color: var(--cat-color, var(--color-fg-muted));
+}
+
+.announcements > article > h3 {
+  margin: 0;
+}
+
+.announcements > article > p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-fg-muted);
+}
+
+/* Detay sayfası */
+.markdown-body[data-category] > small {
+  display: block;
+  color: var(--cat-color, var(--color-fg-muted));
+}
+
+.markdown-body[data-category] h1 {
+  padding-left: 14px;
+  border-left: 4px solid var(--cat-color, var(--color-border-default));
+}
+
+.meta-label {
+  color: var(--cat-color, var(--color-fg-muted));
+}
+
+/* ==========================================================================
+   10. HAKKIMIZDA SAYFASI (.about-page)
+   ========================================================================== */
+.about-page > h1 {
+  margin-bottom: 1rem;
+}
+
+.about-page > p:first-of-type,
+.references-page > p:first-of-type {
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.about-page > p:first-of-type {
+  margin-bottom: 2rem;
+}
+
+.about-page > h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border-default);
+}
+
+.about-page > h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.about-page > ul {
+  margin-top: 0.5rem;
+  margin-bottom: 1.25rem;
+  padding-left: 1.25rem;
+}
+
+.about-page > ul > li {
+  margin-bottom: 0.45rem;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   11. REFERANSLAR SAYFASI (.references-page)
+   ========================================================================== */
+.references-page > ul {
+  list-style: none;
+  margin-top: 1.5rem;
+  padding-left: 0;
+}
+
+.references-page > ul > li {
+  break-inside: avoid;
+  margin-bottom: 0.45rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 640px) {
+  .references-page > ul {
+    columns: 2;
+    column-gap: 2rem;
+  }
+}
+
+/* ==========================================================================
+   BUTONLAR (.btn)
+   ========================================================================== */
+a.btn,
+a.btn:hover,
+a.btn:focus-visible {
+  --arrow-color: currentColor; /* ok, buton yazısıyla aynı renkte */
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: var(--color-heading);
+  color: var(--color-canvas-default);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+a.btn:hover {
+  opacity: 0.9;
+}
+
+a.btn.btn-outline,
+a.btn.btn-outline:hover,
+a.btn.btn-outline:focus-visible {
+  border: 1px solid var(--color-heading);
+  background: transparent;
+  color: var(--color-heading);
+}
+
+a.btn.btn-outline:hover {
+  background: var(--color-canvas-subtle);
+}
+
+/* ==========================================================================
+   12. KURSLAR SAYFASI (.course-list)
+   ========================================================================== */
+.course-list h2 {
+  margin: var(--space-xl) 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.course-list h2 small {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.course-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-list li {
+  margin-bottom: var(--space-sm);
+  break-inside: avoid;
+}
+
+@media (min-width: 640px) {
+  .course-list ul {
+    columns: 2;
+    column-gap: 2rem;
+  }
+}
+
+/* ==========================================================================
+   13. KAYIT FORMU (.form)
+   ========================================================================== */
+.form {
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+}
+
+.form label {
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.form input,
+.form select,
+.form textarea {
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: var(--space-md);
+  padding: 8px 12px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 6px;
+  background: var(--color-canvas-default);
+  color: var(--color-fg-default);
+  font: inherit;
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.form input:focus-visible,
+.form select:focus-visible,
+.form textarea:focus-visible,
+.form button:focus-visible {
+  outline: 2px solid var(--color-accent-fg);
+  outline-offset: 2px;
+}
+
+.form .form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  font-weight: 400;
+}
+
+.form .form-check input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0.15em 0 0;
+  accent-color: var(--color-heading);
+}
+
+.form button {
+  min-height: 44px;
+  padding: 8px 24px;
+  border: 1px solid var(--color-heading);
+  border-radius: 6px;
+  background: var(--color-heading);
+  color: var(--color-canvas-default);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form button:hover {
+  opacity: 0.9;
+}
+
+.form small {
+  margin-top: var(--space-sm);
+}
+
+@media (min-width: 481px) {
+  .form button {
+    align-self: flex-start;
+  }
+}
+
+/* ==========================================================================
+   SADE GITHUB TARZI
+   ========================================================================== */
+:root {
+  --color-heading: #1f2328;
+  --color-accent-fg: #0969da;
+  --color-accent-hover: #0969da;
+  --btn-primary: #1f883d;
+  --btn-primary-hover: #1a7f37;
+  --btn-hover: #eff2f5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-heading: #e6edf3;
+    --color-accent-fg: #4493f8;
+    --color-accent-hover: #4493f8;
+    --btn-primary: #238636;
+    --btn-primary-hover: #29903b;
+    --btn-hover: #262c36;
+  }
+}
+
+a:not(.btn):hover {
+  text-decoration: underline;
+}
+
+a.btn,
+a.btn:hover,
+a.btn:focus-visible,
+.form button {
+  border: 1px solid rgba(31, 35, 40, 0.15);
+  background: var(--btn-primary);
+  color: #ffffff;
+}
+
+a.btn:hover,
+.form button:hover {
+  background: var(--btn-primary-hover);
+  opacity: 1;
+}
+
+a.btn.btn-outline,
+a.btn.btn-outline:hover,
+a.btn.btn-outline:focus-visible {
+  border-color: var(--color-border-default);
+  background: var(--color-canvas-subtle);
+  color: var(--color-fg-default);
+}
+
+a.btn.btn-outline:hover {
+  background: var(--btn-hover);
+}

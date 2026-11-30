@@ -31,3 +31,5 @@ exclude:
   - Gemfile.lock
   - vendor
   - scripts
+# antik | csd | github
+css_theme: github
