@@ -32,4 +32,4 @@ exclude:
   - vendor
   - scripts
 # antik | csd | github
-css_theme: github
+css_theme: csd
