@@ -4,6 +4,10 @@ title: Hakkımızda
 permalink: /hakkimizda/
 ---
 
+# Hakkımızda
+
+## CSD - C ve Sistem Programcıları Derneği
+
 **1993 yılında kurulan C ve Sistem Programcıları Derneği; çalışmalarını C/C++ dilleri ile yürüten ve sistem programlama alanında uzmanlaşan profesyonellerin oluşturduğu bir dernektir.**
 
 ## Amaçları

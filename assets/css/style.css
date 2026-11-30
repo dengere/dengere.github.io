@@ -832,3 +832,8 @@ a.btn.btn-outline:hover {
     align-self: flex-start;
   }
 }
+
+ul {
+  list-style: none;
+  padding-left: 0;
+}

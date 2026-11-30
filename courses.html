@@ -9,7 +9,7 @@ permalink: /kurslar/
 {% assign courses = site.courses | where_exp: "course", "course.delisted != true" | sort_natural: "title" %}
 
 {% assign keys = "" | split: "" %}
-{% for pair in site.data.categories %}
+{% for pair in site.data.course_types %}
   {% assign keys = keys | push: pair[0] %}
 {% endfor %}
 {% for course in courses %}
@@ -22,7 +22,7 @@ permalink: /kurslar/
 {% for key in keys %}
   {% assign group = courses | where_exp: "course", "course.category contains key" %}
   {% if group.size > 0 %}
-        <h2>{{ site.data.categories[key] | default: key }} <small>· {{ group.size }}</small></h2>
+        <h2>{{ site.data.course_types[key] | default: key }} <small>· {{ group.size }}</small></h2>
     <ul>
     {% for course in group %}
       <li><a href="{{ course.url | relative_url }}">{{ course.title | escape }}</a></li>

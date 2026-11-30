@@ -3,10 +3,13 @@ layout: page
 title: Bize Güvenen Kurumlar ve Topluluğumuz
 permalink: /referanslar/
 ---
+# Referanslarımız
 
 Kuruluşumuzdan bu yana öğrencilerden sektör profesyonellerine kadar on binlerce bireysel katılımcıyı nitelikli yazılım eğitimiyle buluşturduk; eğitimlerin yanı sıra geliştirdikleri projelerde de teknik destek ve rehberlik sunarak mesleki gelişimlerine katkı sağladık.
 
 Bireysel eğitimlerimizin yanı sıra birçok şirket ve kuruma da programlama alanında danışmanlık ve eğitim hizmetleri verdik. Bize güvendikleri ve bizimle çalışmayı tercih ettikleri için tüm katılımcılarımıza ve aşağıda isimleri (alfabetik sırayla) yer alan kurumlarımıza teşekkür ederiz.
+
+## Bize Güvenen Kurumlar
 
 - Active Bilgisayar
 - Adil Işık Giyim

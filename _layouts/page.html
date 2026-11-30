@@ -2,7 +2,7 @@
 layout: default
 ---
 
-<article class="markdown-body {{ page.url | slugify }}-page">
+<article class="markdown-body {{ page.name | split: '.' | first }}-page">
   {{ content }}
 
   <p><a href="{{ '/' | relative_url }}">‹ Ana Sayfa</a></p>
