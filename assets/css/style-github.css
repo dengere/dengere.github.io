@@ -887,3 +887,8 @@ a.btn.btn-outline:focus-visible {
 a.btn.btn-outline:hover {
   background: var(--btn-hover);
 }
+
+/* İç içe listelerde girinti */
+li > ul {
+  padding-left: 1.25rem;
+}
