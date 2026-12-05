@@ -5,4 +5,4 @@ key: necati
 permalink: /instructors/necati/
 ---
 
-Essane hocadır soyle boyle degil.
+Efsane hocadır öyle böyle değil.

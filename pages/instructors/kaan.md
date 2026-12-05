@@ -5,4 +5,4 @@ key: kaan
 permalink: /instructors/kaan/
 ---
 
-Buraya yazın.
+Meşhur hoca!
