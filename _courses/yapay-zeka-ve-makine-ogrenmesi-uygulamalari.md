@@ -5,6 +5,4 @@ category: [ai]
 
 # Yapay Zeka ve Makine Öğrenmesi Uygulamaları
 
-<div>
 
-</div>

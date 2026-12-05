@@ -5,58 +5,64 @@ category: [design]
 
 # UML ile Nesne Yönelimli Çözümleme, Tasarım ve Modelleme
 
-<div>
-<p><strong>Kurs konularından bazıları:</strong><br>
-Nesne Yönelimli Programlamanın Temel İlkeleri</p>
-<p>Sınıflar, Nesneler ve İlişkiler<br>
-Soyutlama ve Veri Gizleme<br>
-Yordamlar ve İletiler<br>
-Arayüz Oluşturma<br>
-Türetme ve Çokbiçimlilik<br>
-Erişim denetimi<br>
-Liskov Yerine Geçme İlkesi<br>
-LSP (Liskov Substitution Principle)<br>
-Açık Kapalı İlkesi<br>
-OCP (Open-Closed Principle)<br>
-Bağımlılık Ters Çevirme İlkesi<br>
-DIP (Dependency Inversion Principle)<br>
-Nesne Yönelimli Program Geliştirme Yöntembilimleri ve Süreçleri</p>
-<p>Yinelemeli ve Arttırımlı Geliştirme<br>
-RUP (Rational Unified Process)<br>
-XP (Extreme programming)<br>
-Nesne Yönelimli Çözümleme ve tasarım</p>
-<p>Sistem İsterlerinin Kullanım Durumlarıyla Belirlenmesi<br>
-Aktörlerin Belirlenmesi<br>
-Temel Kullanım Durumlarının Belirlenmesi<br>
-Kullanım Durumu Senaryolarının Yazılması<br>
-Kullanım Durumu Modelinin (Use Case Model) Oluşturulması<br>
-Nesnelerin ve Sınıfların Belirlenmesi<br>
-Nesne İlişkilerinin Belirlenmesi<br>
-Nesne Modelinin (Object Model) Oluşturulması<br>
-Etkileşim Modellemesi<br>
-Durum (State) Modellemesi<br>
-Alt Sistem (Subsystem)Tasarımı<br>
-Arttırımlı (Incremental) Geliştirme<br>
-UML 2.0 (Unified Modelling Language)</p>
-<p>UML Notasyonunun Kullanımı<br>
-Temel Model yönetim Birimleri<br>
-Paketler(Packages)<br>
-Alt Sistemler(Subsystems)<br>
-Modeller(Models)<br>
-Yapısal Modelleme<br>
-Kullanım Durumu (use case) Diyagramları<br>
-Sınıf (Class) Diyagramları<br>
-Nesne (Object) diyagramları<br>
-Dinamik Modelleme<br>
-Durum Makinaları (State Machines)<br>
-Etkinlik (Activity) Diyagramları<br>
-İletişim (Interaction) Diyagramları<br>
-Sekans (Sequence) Diyagramları<br>
-İletişim (Communication) Diyagramları<br>
-Etkileşim Değerlendirme (Interaction Overview) Diyagramları<br>
-Zamanlama (Timing) Diyagramları</p>
-<p>Case (Computer Aided Software Engineering)</p>
-<p>&#8220;Enterprise Architect&#8221; Yazılımı ve Kullanımı</p>
-<p><strong>Önkoşul:</strong> Nesne Yönelimli Programlamanın temel kavramlarına hakim olmak. C++, Java ya da C# dillerinden birini iyi derecede bilmek.</p>
-<p><strong>* Ücreti sorunuz.</strong></p>
-</div>
+**Kurs konularından bazıları:**\
+Nesne Yönelimli Programlamanın Temel İlkeleri
+
+Sınıflar, Nesneler ve İlişkiler\
+Soyutlama ve Veri Gizleme\
+Yordamlar ve İletiler\
+Arayüz Oluşturma\
+Türetme ve Çokbiçimlilik\
+Erişim denetimi\
+Liskov Yerine Geçme İlkesi\
+LSP (Liskov Substitution Principle)\
+Açık Kapalı İlkesi\
+OCP (Open-Closed Principle)\
+Bağımlılık Ters Çevirme İlkesi\
+DIP (Dependency Inversion Principle)\
+Nesne Yönelimli Program Geliştirme Yöntembilimleri ve Süreçleri
+
+Yinelemeli ve Arttırımlı Geliştirme\
+RUP (Rational Unified Process)\
+XP (Extreme programming)\
+Nesne Yönelimli Çözümleme ve tasarım
+
+Sistem İsterlerinin Kullanım Durumlarıyla Belirlenmesi\
+Aktörlerin Belirlenmesi\
+Temel Kullanım Durumlarının Belirlenmesi\
+Kullanım Durumu Senaryolarının Yazılması\
+Kullanım Durumu Modelinin (Use Case Model) Oluşturulması\
+Nesnelerin ve Sınıfların Belirlenmesi\
+Nesne İlişkilerinin Belirlenmesi\
+Nesne Modelinin (Object Model) Oluşturulması\
+Etkileşim Modellemesi\
+Durum (State) Modellemesi\
+Alt Sistem (Subsystem)Tasarımı\
+Arttırımlı (Incremental) Geliştirme\
+UML 2.0 (Unified Modelling Language)
+
+UML Notasyonunun Kullanımı\
+Temel Model yönetim Birimleri\
+Paketler(Packages)\
+Alt Sistemler(Subsystems)\
+Modeller(Models)\
+Yapısal Modelleme\
+Kullanım Durumu (use case) Diyagramları\
+Sınıf (Class) Diyagramları\
+Nesne (Object) diyagramları\
+Dinamik Modelleme\
+Durum Makinaları (State Machines)\
+Etkinlik (Activity) Diyagramları\
+İletişim (Interaction) Diyagramları\
+Sekans (Sequence) Diyagramları\
+İletişim (Communication) Diyagramları\
+Etkileşim Değerlendirme (Interaction Overview) Diyagramları\
+Zamanlama (Timing) Diyagramları
+
+Case (Computer Aided Software Engineering)
+
+“Enterprise Architect” Yazılımı ve Kullanımı
+
+**Önkoşul:** Nesne Yönelimli Programlamanın temel kavramlarına hakim olmak. C++, Java ya da C# dillerinden birini iyi derecede bilmek.
+
+- **Ücreti sorunuz.**

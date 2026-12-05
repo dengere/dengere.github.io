@@ -10,18 +10,23 @@
   --color-fg-default: #1f2328;
   --color-fg-muted: #59636e;
   --color-border-default: #d1d9e0;
-  --color-heading: #244b5a;
-  --color-accent-fg: #356879;
-  --color-accent-hover: #244b5a;
+  --color-heading: #1f2328;
+  --color-accent-fg: #0969da;
+  --color-accent-hover: #0969da;
   --color-status-active: #16a34a;
   --color-status-pending: #eab308;
 
+  /* Buton Renkleri */
+  --btn-primary: #1f883d;
+  --btn-primary-hover: #1a7f37;
+  --btn-hover: #eff2f5;
+
   /* Duyuru Kategorisi Renkleri */
   --cat-course: #2563eb;       /* Kurs: Mavi */
-  --cat-seminar: #16a34a;      /* Seminer: Yeşil */
-  --cat-association: #d97706;  /* Dernek: Kehribar / Turuncu */
+  --cat-seminar: #15803d;      /* Seminer: Yeşil */
+  --cat-association: #b45309;  /* Dernek: Kehribar / Turuncu */
   --cat-community: #7c3aed;    /* Topluluk: Mor */
-  --cat-publication: #0d9488;  /* Yayın: Petrol / Turkuaz */
+  --cat-publication: #0f766e;  /* Yayın: Petrol / Turkuaz */
 
   /* Yerleşim & Boşluk Token'ları */
   --container-max: 760px;
@@ -38,11 +43,15 @@
     --color-fg-default: #e6edf3;
     --color-fg-muted: #9198a1;
     --color-border-default: #30363d;
-    --color-heading: #9bbfcd;
-    --color-accent-fg: #8db5c4;
-    --color-accent-hover: #b7d3de;
+    --color-heading: #e6edf3;
+    --color-accent-fg: #4493f8;
+    --color-accent-hover: #4493f8;
     --color-status-active: #22c55e;
     --color-status-pending: #facc15;
+
+    --btn-primary: #238636;
+    --btn-primary-hover: #1f7a33;
+    --btn-hover: #262c36;
 
     /* Koyu arka planda yüksek kontrast için açılmış kategori tonları */
     --cat-course: #60a5fa;
@@ -101,6 +110,11 @@ ul {
   padding-left: 0;
 }
 
+/* İç içe listelerde girinti */
+li > ul {
+  padding-left: 1.25rem;
+}
+
 /* ==========================================================================
    3. BAĞLANTILAR VE ERİŞİLEBİLİRLİK (Links & Focus)
    ========================================================================== */
@@ -118,6 +132,10 @@ a:focus-visible {
 a:focus-visible {
   outline: 2px solid var(--color-accent-fg);
   outline-offset: 4px;
+}
+
+a:not(.btn, .site-title a, .header-social a, .site-footer a, .skip-link):hover {
+  text-decoration: underline;
 }
 
 .skip-link {
@@ -403,6 +421,13 @@ main > section + section {
   border-top: 1px solid var(--color-border-default);
 }
 
+/* Çizginin altı ve üstü eşit boşlukta olsun */
+@media (min-width: 481px) {
+  main > section + section {
+    padding-top: 56px;
+  }
+}
+
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
@@ -656,7 +681,7 @@ dd {
 .about-page > ul {
   margin-top: 0.5rem;
   margin-bottom: 1.25rem;
-  padding-left: 1.25rem;
+  padding-left: 0;
 }
 
 .about-page > ul > li {
@@ -696,26 +721,27 @@ a.btn:focus-visible {
   display: inline-block;
   padding: 8px 16px;
   border-radius: 6px;
-  background: var(--color-heading);
-  color: var(--color-canvas-default);
+  border: 1px solid rgba(31, 35, 40, 0.15);
+  background: var(--btn-primary);
+  color: #ffffff;
   font-weight: 500;
   text-decoration: none;
 }
 
 a.btn:hover {
-  opacity: 0.9;
+  background: var(--btn-primary-hover);
 }
 
 a.btn.btn-outline,
 a.btn.btn-outline:hover,
 a.btn.btn-outline:focus-visible {
-  border: 1px solid var(--color-heading);
-  background: transparent;
-  color: var(--color-heading);
+  border-color: var(--color-border-default);
+  background: var(--color-canvas-subtle);
+  color: var(--color-fg-default);
 }
 
 a.btn.btn-outline:hover {
-  background: var(--color-canvas-subtle);
+  background: var(--btn-hover);
 }
 
 /* ==========================================================================
@@ -765,7 +791,7 @@ a.btn.btn-outline:hover {
   font-weight: 600;
 }
 
-.form input,
+.form input:not([type="checkbox"], [type="radio"]),
 .form select,
 .form textarea {
   width: 100%;
@@ -799,7 +825,8 @@ a.btn.btn-outline:hover {
   font-weight: 400;
 }
 
-.form .form-check input {
+.form input[type="checkbox"],
+.form input[type="radio"] {
   flex: none;
   width: 18px;
   height: 18px;
@@ -811,17 +838,17 @@ a.btn.btn-outline:hover {
 .form button {
   min-height: 44px;
   padding: 8px 24px;
-  border: 1px solid var(--color-heading);
+  border: 1px solid rgba(31, 35, 40, 0.15);
   border-radius: 6px;
-  background: var(--color-heading);
-  color: var(--color-canvas-default);
+  background: var(--btn-primary);
+  color: #ffffff;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 
 .form button:hover {
-  opacity: 0.9;
+  background: var(--btn-primary-hover);
 }
 
 .form small {
@@ -832,63 +859,4 @@ a.btn.btn-outline:hover {
   .form button {
     align-self: flex-start;
   }
-}
-
-/* ==========================================================================
-   SADE GITHUB TARZI
-   ========================================================================== */
-:root {
-  --color-heading: #1f2328;
-  --color-accent-fg: #0969da;
-  --color-accent-hover: #0969da;
-  --btn-primary: #1f883d;
-  --btn-primary-hover: #1a7f37;
-  --btn-hover: #eff2f5;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-heading: #e6edf3;
-    --color-accent-fg: #4493f8;
-    --color-accent-hover: #4493f8;
-    --btn-primary: #238636;
-    --btn-primary-hover: #29903b;
-    --btn-hover: #262c36;
-  }
-}
-
-a:not(.btn):hover {
-  text-decoration: underline;
-}
-
-a.btn,
-a.btn:hover,
-a.btn:focus-visible,
-.form button {
-  border: 1px solid rgba(31, 35, 40, 0.15);
-  background: var(--btn-primary);
-  color: #ffffff;
-}
-
-a.btn:hover,
-.form button:hover {
-  background: var(--btn-primary-hover);
-  opacity: 1;
-}
-
-a.btn.btn-outline,
-a.btn.btn-outline:hover,
-a.btn.btn-outline:focus-visible {
-  border-color: var(--color-border-default);
-  background: var(--color-canvas-subtle);
-  color: var(--color-fg-default);
-}
-
-a.btn.btn-outline:hover {
-  background: var(--btn-hover);
-}
-
-/* İç içe listelerde girinti */
-li > ul {
-  padding-left: 1.25rem;
 }

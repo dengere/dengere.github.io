@@ -5,39 +5,39 @@ category: [database]
 
 # MS-SQL Server 2017 ile İş Zekası (Business Intelligence) Çözümleri
 
-<div>
-<p><strong>Microsoft SQL Server 2017 Integration Services</strong><br>
-SQL Server 2017 Integration Services nedir<br>
-SQL Server Import and Export Wizard kullanımı<br>
-Dtsx paketlerinin yaratılması, çalıştırılması<br>
-Değişken kullanımı<br>
-İşlem akış kontrolü<br>
-Veri alma görevleri, veri kaynakları ve hedefleri<br>
-Veride değişiklik yapan görevler<br>
-Diğer görevler<br>
-Hata yönetimi ve loglama<br>
-Paketlerin yönetimi, güvenlik, yayımlama ve transferi<br>
-Paketlerin ayarlanması, çalıştırılması ve çalıştırmanın zamanlanması<br>
-<strong>Microsoft SQL Server 2017 Analysis Services nedir</strong><br>
-Veri kaynakları, veri kaynağı görünümleri<br>
-Veri küplerinin oluşturulması<br>
-Boyutlar, hiyerarşiler<br>
-Ölçütler ve ölçüt grupları<br>
-Küplerin sorgulanması(MDX)<br>
-Küplere hesaplamaların eklenmesi<br>
-İsimlendirilmiş setler<br>
-Temel performans göstergeleri(Key Performance Indicators)<br>
-Eylemler, perspektifler, tercümeler<br>
-Yönetim, güvenlik, yetkilendirme, yedekleme<br>
-Veri madenciliği nedir<br>
-<strong>Microsoft SQL Server Reporting Services nedir</strong><br>
-Rapor oluşturma, biçimlendirme, hesaplanmış değerler ekleme, raporların farklı bölümleriyle işlemler<br>
-Parametreler, parametere listeleri, dinamik parametere listeleri ve Filtreler,<br>
-Rapor modellerinin yaratılması ve Report Builder kullanımı<br>
-Raporların önbelleklenmesi, anlık rapor kayıtları(snapshots) ve Rapor tarihçesi<br>
-Raporların dağıtımı, abonelikler<br>
-Raporların yönetimi, güvenlik ve yetkilendirme<br>
-Reporting Services programlaması ve Report Viewer Controlünün kullanımı</p>
-<p><strong>Önkoşul:  </strong>Temel Microsoft SQL Server bilgisi.</p>
-<p><strong>* Ücreti sorunuz.</strong></p>
-</div>
+**Microsoft SQL Server 2017 Integration Services**\
+SQL Server 2017 Integration Services nedir\
+SQL Server Import and Export Wizard kullanımı\
+Dtsx paketlerinin yaratılması, çalıştırılması\
+Değişken kullanımı\
+İşlem akış kontrolü\
+Veri alma görevleri, veri kaynakları ve hedefleri\
+Veride değişiklik yapan görevler\
+Diğer görevler\
+Hata yönetimi ve loglama\
+Paketlerin yönetimi, güvenlik, yayımlama ve transferi\
+Paketlerin ayarlanması, çalıştırılması ve çalıştırmanın zamanlanması\
+**Microsoft SQL Server 2017 Analysis Services nedir**\
+Veri kaynakları, veri kaynağı görünümleri\
+Veri küplerinin oluşturulması\
+Boyutlar, hiyerarşiler\
+Ölçütler ve ölçüt grupları\
+Küplerin sorgulanması(MDX)\
+Küplere hesaplamaların eklenmesi\
+İsimlendirilmiş setler\
+Temel performans göstergeleri(Key Performance Indicators)\
+Eylemler, perspektifler, tercümeler\
+Yönetim, güvenlik, yetkilendirme, yedekleme\
+Veri madenciliği nedir\
+**Microsoft SQL Server Reporting Services nedir**\
+Rapor oluşturma, biçimlendirme, hesaplanmış değerler ekleme, raporların farklı bölümleriyle işlemler\
+Parametreler, parametere listeleri, dinamik parametere listeleri ve Filtreler,\
+Rapor modellerinin yaratılması ve Report Builder kullanımı\
+Raporların önbelleklenmesi, anlık rapor kayıtları(snapshots) ve Rapor tarihçesi\
+Raporların dağıtımı, abonelikler\
+Raporların yönetimi, güvenlik ve yetkilendirme\
+Reporting Services programlaması ve Report Viewer Controlünün kullanımı
+
+**Önkoşul:** Temel Microsoft SQL Server bilgisi.
+
+- **Ücreti sorunuz.**
