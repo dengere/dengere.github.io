@@ -1,5 +1,19 @@
 <header class="site-header">
-  <div class="container">
-    <a href="{{ '/' | relative_url }}" class="site-title">{{ site.title | default: "*Plepa_" }}</a>
+  <div class="container header-inner">
+    <a href="{{ '/' | relative_url }}" class="brand">{{ site.title }}</a>
+
+    <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      {% for item in site.data.navigation %}
+        <a href="{{ item.url | relative_url }}" {% if item.is_cta %}class="btn btn-primary btn-sm"{% endif %}>
+          {{ item.title }}
+        </a>
+      {% endfor %}
+    </nav>
   </div>
 </header>

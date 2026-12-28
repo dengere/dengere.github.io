@@ -1,12 +1,8 @@
-# Plepa Web Sitesi (Jekyll / GitHub Pages)
+# AI Code Wranglers
 
-GitHub Pages uyumlu, Mobile-First, tek aydınlık temalı (GitHub Light) ve class kullanmadan anlamsal HTML etiketleriyle (`header`, `main`, `article`, `blockquote`, `footer`) biçimlendirilmiş Jekyll sitesi.
+Bu site Jekyll ile oluşturulmuştur ve `dengere.github.io` adresinde yayınlanacak şekilde yapılandırılmıştır.
 
-## Yerel Ortamda Çalıştırma
-
-```bash
-bundle install
-bundle exec jekyll serve --livereload
-```
-
-Tarayıcıdan `http://localhost:4000` adresini açarak görüntüleyebilirsiniz.
+## Yayınlama
+1. Dosyaları GitHub'da `dengere.github.io` adlı depoya ekleyin.
+2. Depo ayarlarında **Settings → Pages → Build and deployment** bölümünden `Deploy from a branch` seçin; `main` dalını ve `/ (root)` klasörünü yayınlayın.
+3. Yeni bir sayfa eklemek için `ornek-sayfa.md` dosyasını kopyalayıp düzenleyin ve gerekirse `_data/navigation.yml` dosyasına bağlantısını ekleyin.

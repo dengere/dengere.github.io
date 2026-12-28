@@ -1,8 +1,5 @@
-title: "*Plepa_"
-description: Kritik yazılım projeleri, sistem mühendisliği ve kurumsal AI çözümleri.
-url: "https://plepa.com"
-baseurl: ""
-lang: tr
-
+title: "AI Code Wranglers"
+description: "Practical AI strategy, engineering that keeps pace"
+baseurl: "" # Eğer repository adınız user.github.io değilse "/repo-adi" yazın
+url: "https://dengere.github.io"
 markdown: kramdown
-permalink: /:title/

@@ -1,29 +1,9 @@
 <footer class="site-footer">
-  <div class="container">
-    <div class="footer-info">
-      <strong>*Plepa_</strong>
-      <address>
-        Esentepe Mah. Keskin Kalem Sk. Arya Plaza No:17/2 Şişli / İstanbul
-      </address>
-      <p>
-        <a href="tel:+905320590123">0532 059 01 23</a> •
-        <a href="mailto:bilgi@plepa.com">bilgi@plepa.com</a>
-      </p>
+  <div class="container footer-inner">
+    <div>
+      <strong class="brand">{{ site.title }}</strong>
+      <p class="footer-tagline">{{ site.description }}.</p>
     </div>
-
-    <div class="footer-links">
-      <nav aria-label="Alt menü">
-        <a href="{{ '/kurslar/' | relative_url }}">Kurslar</a> •
-        <a href="{{ '/duyurular/' | relative_url }}">Duyurular</a> •
-        <a href="{{ '/referanslar/' | relative_url }}">Referanslar</a> •
-        <a href="{{ '/hakkimizda/' | relative_url }}">Hakkımızda</a>
-      </nav>
-      <nav aria-label="Sosyal bağlantılar">
-        <a href="https://github.com/necatiergin" target="_blank" rel="noopener">GitHub</a> •
-        <a href="https://instagram.com/plepaegitim" target="_blank" rel="noopener">Instagram</a> •
-        <a href="https://www.threads.net/@plepaegitim" target="_blank" rel="noopener">Threads</a> •
-        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-      </nav>
-    </div>
+    <p class="footer-copy">© {{ 'now' | date: "%Y" }} {{ site.title }}. All rights reserved.</p>
   </div>
 </footer>
