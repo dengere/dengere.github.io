@@ -202,8 +202,14 @@ h3 {
 }
 
 /* Hero */
+
 .hero {
-  padding: 48px 0 56px;
+  min-height: calc(100vh - 68px);
+  min-height: calc(100dvh - 68px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 0 64px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -212,7 +218,7 @@ h3 {
 }
 
 .hero .summary-strip {
-  margin-top: 32px;
+  margin-top: 48px; /* Üstteki metin/SVG bloğuyla kartlar arasına nefes payı */
 }
 
 .hero-actions {
@@ -314,19 +320,25 @@ h3 {
   margin: 0 0 20px;
 }
 
-/* Fees: diğer bölümlerle aynı hizada dursun */
-#fees {
+
+
+/* Contact: diğer bölümlerle aynı dikey dengede dursun */
+#contact {
   min-height: calc(100vh - 68px);
   min-height: calc(100dvh - 68px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-#fees .price-box {
-  margin-top: 0;
+#contact .container {
+  width: 100%;
 }
 
-/* #contact sayfanın içindeki bir kutu: header ile arasında biraz pay kalsın */
-#contact {
-  scroll-margin-top: 16px;
+#contact p:not(.eyebrow) {
+  max-width: 700px;
+  color: var(--text-muted);
+  margin: 0 0 28px;
 }
 
 /* Footer */
