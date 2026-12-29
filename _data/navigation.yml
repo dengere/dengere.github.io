@@ -2,8 +2,8 @@
   url: "/#why-it-matters"
 - title: "What We Do"
   url: "/#what-we-do"
-- title: "What You Get"
-  url: "/#what-you-get"
-- title: "Let's Talk →"
+- title: "Who We Are"
+  url: "/#who-we-are"
+- title: "Contact"
   url: "/#contact"
   is_cta: true
