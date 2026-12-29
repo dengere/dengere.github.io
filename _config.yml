@@ -1,5 +1,4 @@
-title: "AI Code Wranglers"
-description: "Practical AI strategy, engineering that keeps pace"
-baseurl: "" # Eğer repository adınız user.github.io değilse "/repo-adi" yazın
+title: "SolidCode"
+description: "I writes code fast. We make it last."
 url: "https://dengere.github.io"
 markdown: kramdown

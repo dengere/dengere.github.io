@@ -1,4 +1,4 @@
-# AI Code Wranglers
+# SolidCode
 
 Bu site Jekyll ile oluşturulmuştur ve `dengere.github.io` adresinde yayınlanacak şekilde yapılandırılmıştır.
 
