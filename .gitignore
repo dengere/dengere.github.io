@@ -1,0 +1,17 @@
+# Jekyll build ve önbellek klasörleri
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+
+# Eğer sadece GitHub Pages kullanacaksanız bunu açabilirsiniz
+# (Gemfile.lock versiyon sabitleme için genelde takip edilir)
+# Gemfile.lock
+
+# Ruby / Bundler
+vendor/
+.bundle/
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
