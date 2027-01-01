@@ -18,3 +18,25 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+  const links = document.querySelectorAll(".site-nav a");
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+
+      links.forEach(function (link) {
+        if (link.hash === "#" + entry.target.id) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    });
+  }, { rootMargin: "-50% 0px -50% 0px" });   // ekranın ortasındaki section
+
+  document.querySelectorAll("main section[id]").forEach(function (section) {
+    observer.observe(section);
+  });
+});

@@ -1,9 +1,8 @@
-- title: "Why It Matters"
+- title: "Neden önemli"
   url: "/#why-it-matters"
-- title: "What We Do"
+- title: "Nasıl çalışırız"
   url: "/#what-we-do"
-- title: "Who We Are"
+- title: "Biz kimiz"
   url: "/#who-we-are"
-- title: "Contact"
+- title: "Bize ulaşın"
   url: "/#contact"
-  is_cta: true
